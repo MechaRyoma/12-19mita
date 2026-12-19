@@ -19,6 +19,9 @@
       <div class="meta">
         <span><%= new Date(post.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></span>
         <span>💬 <%= post.commentCount %></span>
+        <form action="/posts/<%= post.id %>/like" method="POST">
+          <button type="submit" class="button secondary">❤️ <%= post.like_count %></button>
+        </form>
       </div>
     </li>
   <% }) %>

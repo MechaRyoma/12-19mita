@@ -22,6 +22,7 @@ router.param('id', (req, res, next, id) => {
 // ---- 画面（HTMLを返す） ----
 router.get('/', (req, res) => res.redirect('/posts'));
 router.get('/posts', wrap(posts.index));
+router.post('/posts/:id/like', wrap(posts.like));
 router.get('/posts/new', wrap(posts.newForm));
 router.post('/posts', wrap(posts.create));
 router.get('/posts/:id', wrap(posts.show));

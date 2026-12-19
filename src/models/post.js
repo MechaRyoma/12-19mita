@@ -8,7 +8,7 @@ const db = require('../db');
 // 投稿を新しい順に全件取得
 async function findAll() {
   const result = await db.query(
-    'SELECT id, title, body, created_at FROM posts ORDER BY created_at DESC'
+    'SELECT id, title, body, like_count, created_at FROM posts ORDER BY created_at DESC'
   );
   return result.rows;
 }
@@ -45,4 +45,13 @@ async function remove(id) {
   await db.query('DELETE FROM posts WHERE id = $1', [id]);
 }
 
-module.exports = { findAll, findById, create, update, remove };
+// いいね数を1増やす
+async function addLike(id) {
+  const result = await db.query(
+    'UPDATE posts SET like_count = like_count + 1 WHERE id = $1 RETURNING id',
+    [id]
+  );
+  return result.rows[0];
+}
+
+module.exports = { findAll, findById, create, update, remove, addLike };

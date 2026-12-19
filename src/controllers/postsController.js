@@ -35,6 +35,14 @@ async function index(req, res) {
   render(res, 'posts/index', { posts });
 }
 
+// POST /posts/:id/like  いいね
+async function like(req, res) {
+  logController('postsController.like');
+  const post = await Post.addLike(req.params.id);
+  if (!post) return notFound(res);
+  res.redirect('/posts');
+}
+
 // GET /posts/new  新規作成フォーム
 async function newForm(req, res) {
   logController('postsController.newForm');
@@ -96,4 +104,4 @@ function notFound(res) {
   render(res, 'posts/not-found', {});
 }
 
-module.exports = { index, newForm, create, show, editForm, update, destroy };
+module.exports = { index, like, newForm, create, show, editForm, update, destroy };

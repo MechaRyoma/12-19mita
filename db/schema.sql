@@ -11,6 +11,7 @@ CREATE TABLE posts (
   id         SERIAL PRIMARY KEY,               -- 自動で 1, 2, 3... と振られる番号
   title      VARCHAR(100) NOT NULL,            -- タイトル（100文字まで）
   body       TEXT NOT NULL,                    -- 本文
+  like_count INTEGER NOT NULL DEFAULT 0 CHECK (like_count >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now() -- 作成日時（自動で入る）
 );
 
